@@ -1,0 +1,16 @@
+# ============================================
+# FILE 1: Chart.yaml
+# Location: charts/my-app/Chart.yaml
+# ============================================
+apiVersion: v2
+name: my-app
+description: A Helm chart for Kubernetes learning
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+keywords:
+  - web
+  - application
+maintainers:
+  - name: Your Name
+    email: your.email@example.com

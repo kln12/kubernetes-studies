@@ -1,0 +1,10 @@
+Chart.yaml - Chart metadata and version info
+values.yaml - All configurable parameters
+deployment.yaml - Application pods definition
+service.yaml - Internal networking
+ingress.yaml - External HTTP/HTTPS access
+configmap.yaml - Non-sensitive configuration
+secret.yaml - Sensitive data (passwords, keys)
+serviceaccount.yaml - Security identity for pods
+pvc.yaml - Persistent storage request
+hpa.yaml - Horizontal Pod Autoscaler

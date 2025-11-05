@@ -1,0 +1,71 @@
+# ============================================
+# FILE 2: values.yaml
+# Location: charts/my-app/values.yaml
+# ============================================
+# Application configuration
+appName: my-web-app
+appVersion: "1.0.0"
+environment: production
+namespace: default
+
+# Replica settings
+replicaCount: 3
+
+# Image configuration
+image:
+  repository: nginx
+  tag: "1.25-alpine"
+  pullPolicy: IfNotPresent
+
+# Service configuration
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8080
+  annotations: {}
+
+# Ingress configuration
+ingress:
+  enabled: true
+  className: nginx
+  host: myapp.example.com
+  tls:
+    enabled: false
+
+# Resource limits
+resources:
+  requests:
+    memory: "128Mi"
+    cpu: "100m"
+  limits:
+    memory: "256Mi"
+    cpu: "200m"
+
+# Autoscaling
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 10
+  targetCPUUtilization: 80
+
+# Persistence
+persistence:
+  enabled: true
+  storageClass: standard
+  size: 1Gi
+
+# Database
+database:
+  enabled: true
+  host: postgres-service
+  port: 5432
+
+# Service Account
+serviceAccount:
+  create: true
+  name: my-app-sa
+
+# ConfigMap data
+config:
+  logLevel: info
+  appMode: production

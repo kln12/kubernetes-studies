@@ -1,0 +1,23 @@
+# ============================================
+# FILE 6: templates/configmap.yaml
+# Location: charts/my-app/templates/configmap.yaml
+# ============================================
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Values.appName }}-config
+  namespace: {{ .Values.namespace }}
+  labels:
+    app: {{ .Values.appName }}
+data:
+  log-level: {{ .Values.config.logLevel | quote }}
+  app-mode: {{ .Values.config.appMode | quote }}
+  app.conf: |
+    server {
+      listen {{ .Values.service.targetPort }};
+      server_name {{ .Values.ingress.host }};
+      location / {
+        root /app;
+        index index.html;
+      }
+    }
